@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Étoile Coffee</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuentes: Great Vibes para el título mágico y Quicksand para los productos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    .font-title {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at 20% 8%, #3c2468 0%, #231542 42%, #110a24 100%);
+      background-attachment: fixed;
+      color: #f6eeff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.28; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .star-twinkle {
+      animation: twinkle var(--duration, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .title-glow {
+      text-shadow: 0 0 18px rgba(226, 198, 255, 0.7), 0 0 34px rgba(245, 185, 81, 0.28);
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, rgba(46, 28, 82, 0.62), rgba(20, 12, 42, 0.78));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 198, 255, 0.2);
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 185, 81, 0.65);
+      box-shadow: 0 12px 26px rgba(8, 4, 20, 0.55), 0 0 18px rgba(245, 185, 81, 0.22);
+    }
+
+    .photo-frame {
+      background: radial-gradient(circle at 30% 25%, #40286f 0%, #241541 65%, #170d2e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-btn {
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, rgba(245, 185, 81, 0.26), rgba(197, 155, 240, 0.24));
+      border-color: rgba(245, 185, 81, 0.85);
+      color: #ffe3a3;
+      box-shadow: 0 0 16px rgba(245, 185, 81, 0.22);
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-[#f5b951]/30 selection:text-[#ffd98a]">
+
+  <!-- Fondo de estrellas titilantes -->
+  <div id="starfield" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Contenedor principal -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-16">
+
+    <!-- ================= ENCABEZADO ================= -->
+    <header class="pt-7 pb-6 sm:pt-11 sm:pb-8 text-center flex flex-col items-center">
+      <!-- Ilustración SVG: Luna creciente, estrellas, gatito negro y farol cálido -->
+      <div class="relative w-full max-w-sm h-40 sm:h-48 flex items-center justify-center mb-1">
+        <div class="absolute w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-[#c59bf0]/15 blur-3xl"></div>
+        <div class="absolute w-24 h-24 rounded-full bg-[#f5b951]/20 blur-2xl translate-x-12 translate-y-6"></div>
+
+        <svg viewBox="0 0 360 190" class="w-full h-full drop-shadow-[0_6px_22px_rgba(12,6,28,0.8)]" role="img" aria-label="Ilustración de gatito negro bajo la luna de Étoile Coffee">
+          <defs>
+            <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7ebff" />
+              <stop offset="55%" stop-color="#e2c6ff" />
+              <stop offset="100%" stop-color="#b986ec" />
+            </linearGradient>
+            <linearGradient id="lanternGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff2c9" />
+              <stop offset="60%" stop-color="#f5b951" />
+              <stop offset="100%" stop-color="#d9822b" />
+            </linearGradient>
+            <linearGradient id="catEar" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#c59bf0" />
+              <stop offset="100%" stop-color="#5d388a" />
+            </linearGradient>
+            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Luna creciente -->
+          <path class="float-slow" d="M126 24 C86 28, 60 62, 66 102 C72 140, 108 164, 146 154 C118 150, 96 126, 94 94 C92 62, 106 38, 126 24 Z" fill="url(#moonGrad)" filter="url(#softGlow)" />
+
+          <!-- Estrellas -->
+          <g fill="#f7ebff" filter="url(#softGlow)">
+            <path class="star-twinkle" style="--duration: 3.5s;" d="M262 20 L265 34 L279 37 L265 40 L262 54 L259 40 L245 37 L259 34 Z" />
+            <path class="star-twinkle" style="--duration: 4.5s; --delay: 0.7s;" d="M210 26 L212 34 L220 36 L212 38 L210 46 L208 38 L200 36 L208 34 Z" />
+            <path class="star-twinkle" style="--duration: 3.8s; --delay: 1.2s;" d="M300 66 L302 72 L308 74 L302 76 L300 82 L298 76 L292 74 L298 72 Z" />
+            <path class="star-twinkle" style="--duration: 5s; --delay: 0.3s;" d="M62 42 L64 48 L70 50 L64 52 L62 58 L60 52 L54 50 L60 48 Z" />
+          </g>
+
+          <!-- Reflejo cálido en el suelo -->
+          <ellipse cx="180" cy="172" rx="135" ry="6" fill="url(#lanternGrad)" opacity="0.24" />
+
+          <!-- Taza de café humeante -->
+          <g transform="translate(86, 126)">
+            <path d="M16 -4 C12 -14, 24 -18, 18 -30" stroke="#e2c6ff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6" />
+            <path d="M26 -6 C30 -16, 20 -22, 26 -32" stroke="#ffd98a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.5" />
+            <path d="M36 12 C46 12, 46 30, 36 30" stroke="#e6d6f5" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M6 6 H38 V26 C38 35, 31 41, 22 41 C13 41, 6 35, 6 26 Z" fill="#efe3fa" />
+            <circle cx="22" cy="24" r="7" fill="#180e2c" />
+            <polygon points="16,20 15,13 21,18" fill="#180e2c" />
+            <polygon points="28,20 29,13 23,18" fill="#180e2c" />
+          </g>
+
+          <!-- Gatito negro sentado -->
+          <g transform="translate(152, 54)">
+            <path d="M64 114 C86 112, 92 86, 86 64" stroke="#0f091c" stroke-width="7.5" fill="none" stroke-linecap="round" />
+            <path d="M24 116 C22 86, 28 60, 42 56 C56 60, 66 84, 66 116 Z" fill="#0f091c" />
+            <path d="M18 36 L14 4 L38 22 Z" fill="#0f091c" />
+            <path d="M20 31 L18 11 L33 23 Z" fill="url(#catEar)" opacity="0.88" />
+            <path d="M62 36 L68 4 L44 22 Z" fill="#0f091c" />
+            <path d="M60 31 L63 11 L48 23 Z" fill="url(#catEar)" opacity="0.88" />
+            <ellipse cx="41" cy="40" rx="25" ry="21" fill="#0f091c" />
+            <ellipse cx="32" cy="39" rx="6.5" ry="7.8" fill="#f7ebff" />
+            <ellipse cx="50" cy="39" rx="6.5" ry="7.8" fill="#f7ebff" />
+            <ellipse cx="33" cy="39" rx="2.6" ry="5.6" fill="#1b1033" />
+            <ellipse cx="49" cy="39" rx="2.6" ry="5.6" fill="#1b1033" />
+            <circle cx="31" cy="36" r="1.7" fill="#ffffff" />
+            <circle cx="47" cy="36" r="1.7" fill="#ffffff" />
+            <g stroke="#d8b8ff" stroke-width="0.9" opacity="0.45" stroke-linecap="round">
+              <line x1="16" y1="42" x2="2" y2="39" />
+              <line x1="16" y1="45" x2="3" y2="46" />
+              <line x1="66" y1="42" x2="80" y2="39" />
+              <line x1="66" y1="45" x2="79" y2="46" />
+            </g>
+            <ellipse cx="35" cy="115" rx="6" ry="4" fill="#0f091c" />
+            <ellipse cx="49" cy="115" rx="6" ry="4" fill="#0f091c" />
+          </g>
+
+          <!-- Farol dorado -->
+          <g transform="translate(260, 114)">
+            <circle cx="16" cy="28" r="24" fill="#f5b951" opacity="0.2" />
+            <path d="M10 10 H22 L25 42 H7 Z" fill="#1a0f30" stroke="#47306e" stroke-width="1.5" />
+            <path d="M12 15 H20 L22 37 H10 Z" fill="url(#lanternGrad)" opacity="0.94" />
+            <path d="M8 10 C8 4, 24 4, 24 10" fill="none" stroke="#6c4b9e" stroke-width="2" />
+            <rect x="6" y="42" width="20" height="5" rx="2" fill="#2c1a4d" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Título -->
+      <h1 class="font-title text-6xl sm:text-7xl md:text-8xl tracking-wide text-[#f7ebff] title-glow leading-none select-none">
+        Étoile Coffee
+      </h1>
+
+      <!-- Divisor sutil con huellita -->
+      <div class="flex items-center justify-center gap-3 w-full max-w-xs sm:max-w-sm mt-3">
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#e2c6ff]/60 to-[#f5b951]/80"></span>
+        <svg class="w-5 h-5 text-[#ffd98a] drop-shadow-[0_0_8px_rgba(245,185,81,0.85)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="7.5" cy="9.5" r="2.1" />
+          <circle cx="12" cy="7.2" r="2.1" />
+          <circle cx="16.5" cy="9.5" r="2.1" />
+          <path d="M12 11.8c-2.9 0-5.4 2.2-5.4 4.6 0 1.7 1.3 2.9 2.9 2.9 1 0 1.8-.5 2.5-.5s1.5.5 2.5.5c1.6 0 2.9-1.2 2.9-2.9 0-2.4-2.5-4.6-5.4-4.6z" />
+        </svg>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#e2c6ff]/60 to-[#f5b951]/80"></span>
+      </div>
+
+      <!-- Contador de productos cargados -->
+      <div id="counterBadge" class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1b1136]/80 border border-[#f5b951]/45 text-[#ffe3a3]">
+        61/61 cargados
+      </div>
+
+      <!-- Filtro rápido por categorías -->
+      <nav id="categoryTabs" aria-label="Categorías de la carta" class="mt-5 flex flex-wrap items-center justify-center gap-2 max-w-4xl">
+        <!-- Pestañas generadas por JS -->
+      </nav>
+    </header>
+
+    <!-- ================= CUADRÍCULA AGRUPADA DE 61 ESPACIOS ================= -->
+    <main>
+      <div id="productSections" class="space-y-9">
+        <!-- Secciones y tarjetas generadas desde `productos` -->
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    /**
+     * CARTA DE ÉTOILE COFFEE (61 productos en 7 categorías)
+     * Cada tarjeta muestra únicamente foto y nombre del producto.
+     */
+    const CATEGORIAS = [
+      "Cafés de la casa",
+      "Bebidas frías",
+      "Tés e infusiones",
+      "Chocolates y bebidas especiales",
+      "Pasteles y tartas",
+      "Galletas y dulces",
+      "Especialidades de temporada"
+    ];
+
+    const productos = [
+      // 1. Cafés de la casa (01 - 10)
+      { numero: "01", nombre: "Shooting Star", categoria: "Cafés de la casa", foto: "fotos/01.jpg", confirmado: true },
+      { numero: "02", nombre: "Midnight Sky", categoria: "Cafés de la casa", foto: "fotos/02.jpg", confirmado: true },
+      { numero: "03", nombre: "Moonlight", categoria: "Cafés de la casa", foto: "fotos/03.jpg", confirmado: true },
+      { numero: "04", nombre: "Starlight", categoria: "Cafés de la casa", foto: "fotos/04.jpg", confirmado: true },
+      { numero: "05", nombre: "Midnight Mocha", categoria: "Cafés de la casa", foto: "fotos/05.jpg", confirmado: true },
+      { numero: "06", nombre: "Golden Eclipse", categoria: "Cafés de la casa", foto: "fotos/06.jpg", confirmado: true },
+      { numero: "07", nombre: "Vanilla Dream", categoria: "Cafés de la casa", foto: "fotos/07.jpg", confirmado: true },
+      { numero: "08", nombre: "Golden Hour", categoria: "Cafés de la casa", foto: "fotos/08.jpg", confirmado: true },
+      { numero: "09", nombre: "Celestial Hazel", categoria: "Cafés de la casa", foto: "fotos/09.jpg", confirmado: true },
+      { numero: "10", nombre: "Milky Way", categoria: "Cafés de la casa", foto: "fotos/10.jpg", confirmado: true },
+
+      // 2. Bebidas frías (11 - 19)
+      { numero: "11", nombre: "Frozen Starlight", categoria: "Bebidas frías", foto: "fotos/11.jpg", confirmado: true },
+      { numero: "12", nombre: "Dark Galaxy", categoria: "Bebidas frías", foto: "fotos/12.jpg", confirmado: true },
+      { numero: "13", nombre: "Chocolate Nebula", categoria: "Bebidas frías", foto: "fotos/13.jpg", confirmado: true },
+      { numero: "14", nombre: "Caramel Comet", categoria: "Bebidas frías", foto: "fotos/14.jpg", confirmado: true },
+      { numero: "15", nombre: "Cosmic Frappe", categoria: "Bebidas frías", foto: "fotos/15.jpg", confirmado: true },
+      { numero: "16", nombre: "Choco Stardust", categoria: "Bebidas frías", foto: "fotos/16.jpg", confirmado: true },
+      { numero: "17", nombre: "Vanilla Cloud", categoria: "Bebidas frías", foto: "fotos/17.jpg", confirmado: true },
+      { numero: "18", nombre: "Midnight Comet", categoria: "Bebidas frías", foto: "fotos/18.jpg", confirmado: true },
+      { numero: "19", nombre: "Chocolate Moon", categoria: "Bebidas frías", foto: "fotos/19.jpg", confirmado: true },
+
+      // 3. Tés e infusiones (20 - 28)
+      { numero: "20", nombre: "Velvet Night", categoria: "Tés e infusiones", foto: "fotos/20.jpg", confirmado: true },
+      { numero: "21", nombre: "Emerald Moon", categoria: "Tés e infusiones", foto: "fotos/21.jpg", confirmado: true },
+      { numero: "22", nombre: "Spiced Galaxy", categoria: "Tés e infusiones", foto: "fotos/22.jpg", confirmado: true },
+      { numero: "23", nombre: "Ruby Stars", categoria: "Tés e infusiones", foto: "fotos/23.jpg", confirmado: true },
+      { numero: "24", nombre: "Golden Petals", categoria: "Tés e infusiones", foto: "fotos/24.jpg", confirmado: true },
+      { numero: "25", nombre: "Minty Moon", categoria: "Tés e infusiones", foto: "fotos/25.jpg", confirmado: true },
+      { numero: "26", nombre: "Lavender Dreams", categoria: "Tés e infusiones", foto: "fotos/26.jpg", confirmado: true },
+      { numero: "27", nombre: "Green Stardust", categoria: "Tés e infusiones", foto: "fotos/27.jpg", confirmado: true },
+      { numero: "28", nombre: "Summer Comet", categoria: "Tés e infusiones", foto: "fotos/28.jpg", confirmado: true },
+
+      // 4. Chocolates y bebidas especiales (29 - 36)
+      { numero: "29", nombre: "Cozy Moon", categoria: "Chocolates y bebidas especiales", foto: "fotos/29.jpg", confirmado: true },
+      { numero: "30", nombre: "White Galaxy", categoria: "Chocolates y bebidas especiales", foto: "fotos/30.jpg", confirmado: true },
+      { numero: "31", nombre: "Snowy Night", categoria: "Chocolates y bebidas especiales", foto: "fotos/31.jpg", confirmado: true },
+      { numero: "32", nombre: "Winter Spell", categoria: "Chocolates y bebidas especiales", foto: "fotos/32.jpg", confirmado: true },
+      { numero: "33", nombre: "Cinnamon Dreams", categoria: "Chocolates y bebidas especiales", foto: "fotos/33.jpg", confirmado: true },
+      { numero: "34", nombre: "Enchanted Matcha", categoria: "Chocolates y bebidas especiales", foto: "fotos/34.jpg", confirmado: true },
+      { numero: "35", nombre: "Vanilla Cloud", categoria: "Chocolates y bebidas especiales", foto: "fotos/35.jpg", confirmado: true },
+      { numero: "36", nombre: "Pink Stardust", categoria: "Chocolates y bebidas especiales", foto: "fotos/36.jpg", confirmado: true },
+
+      // 5. Pasteles y tartas (37 - 45)
+      { numero: "37", nombre: "Moonstone Cheesecake", categoria: "Pasteles y tartas", foto: "fotos/37.jpg", confirmado: true },
+      { numero: "38", nombre: "Strawberry Moon", categoria: "Pasteles y tartas", foto: "fotos/38.jpg", confirmado: true },
+      { numero: "39", nombre: "Blueberry Nebula", categoria: "Pasteles y tartas", foto: "fotos/39.jpg", confirmado: true },
+      { numero: "40", nombre: "Lemon Stardust", categoria: "Pasteles y tartas", foto: "fotos/40.jpg", confirmado: true },
+      { numero: "41", nombre: "Autumn Moon", categoria: "Pasteles y tartas", foto: "fotos/41.jpg", confirmado: true },
+      { numero: "42", nombre: "Dark Velvet", categoria: "Pasteles y tartas", foto: "fotos/42.jpg", confirmado: true },
+      { numero: "43", nombre: "Crimson Dream", categoria: "Pasteles y tartas", foto: "fotos/43.jpg", confirmado: true },
+      { numero: "44", nombre: "Golden Harvest", categoria: "Pasteles y tartas", foto: "fotos/44.jpg", confirmado: true },
+      { numero: "45", nombre: "Tiramisu Twilight", categoria: "Pasteles y tartas", foto: "fotos/45.jpg", confirmado: true },
+
+      // 6. Galletas y dulces (46 - 55)
+      { numero: "46", nombre: "Chocolate Stars", categoria: "Galletas y dulces", foto: "fotos/46.jpg", confirmado: true },
+      { numero: "47", nombre: "Vanilla Stardust", categoria: "Galletas y dulces", foto: "fotos/47.jpg", confirmado: true },
+      { numero: "48", nombre: "Midnight Brownie", categoria: "Galletas y dulces", foto: "fotos/48.jpg", confirmado: true },
+      { numero: "49", nombre: "Golden Blondie", categoria: "Galletas y dulces", foto: "fotos/49.jpg", confirmado: true },
+      { numero: "50", nombre: "Pastel Galaxy", categoria: "Galletas y dulces", foto: "fotos/50.jpg", confirmado: true },
+      { numero: "51", nombre: "Dulce de Luna", categoria: "Galletas y dulces", foto: "fotos/51.jpg", confirmado: true },
+      { numero: "52", nombre: "Sweet Orbit", categoria: "Galletas y dulces", foto: "fotos/52.jpg", confirmado: true },
+      { numero: "53", nombre: "Cinnamon Galaxy", categoria: "Galletas y dulces", foto: "fotos/53.jpg", confirmado: true },
+      { numero: "54", nombre: "Little Constellations", categoria: "Galletas y dulces", foto: "fotos/54.jpg", confirmado: true },
+      { numero: "55", nombre: "Morning Star", categoria: "Galletas y dulces", foto: "fotos/55.jpg", confirmado: true },
+
+      // 7. Especialidades de temporada (56 - 61)
+      { numero: "56", nombre: "Autumn Spell", categoria: "Especialidades de temporada", foto: "fotos/56.jpg", confirmado: true },
+      { numero: "57", nombre: "Gingerbread Dream", categoria: "Especialidades de temporada", foto: "fotos/57.jpg", confirmado: true },
+      { numero: "58", nombre: "Christmas Wish", categoria: "Especialidades de temporada", foto: "fotos/58.jpg", confirmado: true },
+      { numero: "59", nombre: "Lavender Stardust", categoria: "Especialidades de temporada", foto: "fotos/59.jpg", confirmado: true },
+      { numero: "60", nombre: "Rose Moon", categoria: "Especialidades de temporada", foto: "fotos/60.jpg", confirmado: true },
+      { numero: "61", nombre: "Strawberry Dream", categoria: "Especialidades de temporada", foto: "fotos/61.jpg", confirmado: true }
+    ];
+
+    let activeCategory = "Todas";
+
+    function createPlaceholderSVG(index) {
+      const variant = index % 3;
+      if (variant === 0) {
+        return `
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_12px_rgba(245,185,81,0.3)]" viewBox="0 0 64 64" fill="none">
+            <path d="M24 14C22 10 26 8 24 4" stroke="#ffd98a" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            <path d="M33 15C31 11 35 9 33 5" stroke="#e2c6ff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M16 22H42V38C42 46 36 51 29 51C22 51 16 46 16 38V22Z" fill="rgba(226,198,255,0.16)" stroke="#e2c6ff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M42 26H46C49.5 26 52 28.5 52 32C52 35.5 49.5 38 46 38H42" stroke="#ffd98a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 54H45" stroke="#ffd98a" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          </svg>`;
+      }
+      if (variant === 1) {
+        return `
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_12px_rgba(226,198,255,0.3)]" viewBox="0 0 64 64" fill="none">
+            <path d="M48 12L49.5 17L54.5 18.5L49.5 20L48 25L46.5 20L41.5 18.5L46.5 17L48 12Z" fill="#ffd98a"/>
+            <circle cx="23" cy="27" r="4" fill="rgba(226,198,255,0.78)"/>
+            <circle cx="32" cy="22" r="4" fill="rgba(226,198,255,0.88)"/>
+            <circle cx="41" cy="27" r="4" fill="rgba(226,198,255,0.78)"/>
+            <path d="M32 31C26 31 20.5 36 20.5 41.5C20.5 45.2 23.3 48 26.8 48C29 48 30.6 46.8 32 46.8C33.4 46.8 35 48 37.2 48C40.7 48 43.5 45.2 43.5 41.5C43.5 36 38 31 32 31Z" fill="rgba(245,185,81,0.22)" stroke="#e2c6ff" stroke-width="2"/>
+          </svg>`;
+      }
+      return `
+        <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_12px_rgba(245,185,81,0.3)]" viewBox="0 0 64 64" fill="none">
+          <path d="M38 14C28 16 21 25 22 35C23 45 32 52 42 50C35 48 30 42 30 34C30 25 33 18 38 14Z" fill="rgba(226,198,255,0.22)" stroke="#e2c6ff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M44 18L45.6 22.4L50 24L45.6 25.6L44 30L42.4 25.6L38 24L42.4 22.4L44 18Z" fill="#ffd98a"/>
+          <circle cx="19" cy="22" r="2.2" fill="#ffd98a" opacity="0.85"/>
+        </svg>`;
+    }
+
+    function buildStarfield() {
+      const container = document.getElementById("starfield");
+      if (!container) return;
+      const count = window.innerWidth < 640 ? 28 : 52;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        const size = Math.random() * 2.5 + 1.2;
+        const isGold = Math.random() > 0.7;
+
+        star.className = "absolute rounded-full star-twinkle";
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty("--duration", `${(Math.random() * 3.8 + 2.6).toFixed(2)}s`);
+        star.style.setProperty("--delay", `${(Math.random() * 4).toFixed(2)}s`);
+        star.style.backgroundColor = isGold ? "#ffd98a" : "#f2e4ff";
+        star.style.boxShadow = isGold
+          ? "0 0 8px rgba(245, 185, 81, 0.75)"
+          : "0 0 8px rgba(226, 198, 255, 0.65)";
+
+        fragment.appendChild(star);
+      }
+
+      container.appendChild(fragment);
+    }
+
+    function updateCounter() {
+      const badge = document.getElementById("counterBadge");
+      if (!badge) return;
+      const confirmedCount = productos.filter((p) => p.confirmado).length;
+      badge.textContent = `${confirmedCount}/${productos.length} cargados`;
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById("categoryTabs");
+      if (!nav) return;
+
+      const options = ["Todas", ...CATEGORIAS];
+      nav.innerHTML = "";
+
+      options.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "tab";
+        btn.setAttribute("aria-selected", String(activeCategory === cat));
+        btn.className = "tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#e2c6ff]/25 bg-[#1b1136]/65 text-[#efe3fa] hover:border-[#f5b951]/60 cursor-pointer";
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderTabs();
+          renderSections();
+        });
+        nav.appendChild(btn);
+      });
+    }
+
+    function createCard(item, index) {
+      const card = document.createElement("article");
+      card.className = `product-card rounded-2xl p-2.5 sm:p-3 flex flex-col items-center text-center ${item.confirmado ? "" : "opacity-75"}`;
+
+      const photoWrapper = document.createElement("div");
+      photoWrapper.className = "photo-frame w-full aspect-square rounded-xl flex items-center justify-center border border-[#e2c6ff]/15";
+
+      if (item.foto && item.foto.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = item.foto;
+        img.alt = item.nombre;
+        img.loading = "lazy";
+        img.className = "w-full h-full object-cover transition-transform duration-500 hover:scale-105";
+        img.onerror = function () {
+          photoWrapper.innerHTML = createPlaceholderSVG(index);
+        };
+        photoWrapper.appendChild(img);
+      } else {
+        photoWrapper.innerHTML = createPlaceholderSVG(index);
+      }
+
+      const title = document.createElement("h3");
+      title.className = "mt-2.5 mb-1 px-1 text-sm sm:text-[15px] font-semibold text-[#f7ebff] leading-snug";
+      title.textContent = `${item.numero}. ${item.nombre}`;
+
+      card.appendChild(photoWrapper);
+      card.appendChild(title);
+      return card;
+    }
+
+    function renderSections() {
+      const container = document.getElementById("productSections");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const categoriesToShow = activeCategory === "Todas"
+        ? CATEGORIAS
+        : [activeCategory];
+
+      const fragment = document.createDocumentFragment();
+
+      categoriesToShow.forEach((categoryName, catIndex) => {
+        const items = productos.filter((p) => p.categoria === categoryName);
+        if (items.length === 0) return;
+
+        const section = document.createElement("section");
+        section.setAttribute("aria-label", categoryName);
+
+        const headingWrap = document.createElement("div");
+        headingWrap.className = "flex items-center gap-3 mb-4";
+
+        const heading = document.createElement("h2");
+        heading.className = "text-lg sm:text-xl font-bold text-[#ffe3a3] tracking-wide";
+        heading.textContent = categoryName;
+
+        const line = document.createElement("span");
+        line.className = "h-[1px] flex-1 bg-gradient-to-r from-[#f5b951]/55 to-transparent";
+
+        headingWrap.appendChild(heading);
+        headingWrap.appendChild(line);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5";
+
+        items.forEach((item, idx) => {
+          grid.appendChild(createCard(item, catIndex * 11 + idx));
+        });
+
+        section.appendChild(headingWrap);
+        section.appendChild(grid);
+        fragment.appendChild(section);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function initMenu() {
+      buildStarfield();
+      updateCounter();
+      renderTabs();
+      renderSections();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initMenu);
+    } else {
+      initMenu();
+    }
+  </script>
+</body>
+</html>
